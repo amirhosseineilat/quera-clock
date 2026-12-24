@@ -7,7 +7,7 @@ from django.db.models import Q
 
 class Tag(TimestampedModel):
     workspace = models.ForeignKey(
-        Workspace, on_delete=models.CASCADE, related_name="projects"
+        Workspace, on_delete=models.CASCADE, related_name="tags"
     )
     name = models.CharField(max_length=120)
     color = models.CharField(max_length=20, default="#64748b")
