@@ -13,7 +13,11 @@ class Project(TimestampedModel):
         Workspace, on_delete=models.CASCADE, related_name="projects"
     )
     client = models.ForeignKey(
-        Client, on_delete=models.SET_NULL, related_name="projects"
+        Client,
+        on_delete=models.SET_NULL,
+        related_name="projects",
+        null=True,
+        blank=True,
     )
     name = models.CharField(max_length=255)
     color = models.CharField(max_length=20, default="#2563eb")
