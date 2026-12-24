@@ -16,8 +16,10 @@ INSTALLED_APPS = [
     # COURSE_TODO: register only the packages introduced in the current exercise.
     "crispy_forms",
     "crispy_bootstrap5",
-    "app.users.app.UsersConfig",
+    "apps.users.apps.UsersConfig",
 ]
+
+AUTH_USER_MODEL = "users.User"
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 
