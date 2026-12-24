@@ -20,7 +20,7 @@ class Client(TimestampedModel):
         constraints = [
             models.UniqueConstraint(
                 fields=['name','workspace'],
-                condition=Q(Workspace.objects.filter(is_deleted=False)),
+                condition=Q(is_deleted=False),
                 name='unique_client_name_per_workspace'
             )
         ]
