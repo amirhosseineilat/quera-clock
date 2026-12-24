@@ -16,11 +16,13 @@ class Workspace(TimestampedModel):
 
     class Meta:
         ordering = ("name", "created_at")
-        constraints = models.UniqueConstraint(
-            fields=["name", "owner"],
-            condition=Q(is_deleted=False),
-            name="unique_workspace_name_per_owner",
-        )
+        constraints = [
+            models.UniqueConstraint(
+                fields=["name", "owner"],
+                condition=Q(is_deleted=False),
+                name="unique_workspace_name_per_owner",
+            )
+        ]
 
     def __str__(self):
         return self.name
@@ -36,7 +38,7 @@ class WorkspaceMembership(TimestampedModel):
         Workspace, on_delete=models.CASCADE, related_name="memberships"
     )
     user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="workspaces"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="memberships"
     )
     role = models.CharField(max_length=10, choices=Role, default=Role.MEMBER)
     is_active = models.BooleanField(default=True)
@@ -44,11 +46,13 @@ class WorkspaceMembership(TimestampedModel):
 
     class Meta:
         ordering = ("workspace__name", "user__mobile")
-        constraints = models.UniqueConstraint(
-            fields=["workspace", "user"],
-            condition=Q(is_deleted=False),
-            name="unique_workspace_membership",
-        )
+        constraints = [
+            models.UniqueConstraint(
+                fields=["workspace", "user"],
+                condition=Q(is_deleted=False),
+                name="unique_workspace_membership",
+            )
+        ]
 
     def __str__(self):
-        return f'{self.user.fullname} {self.workspace.name}'
+        return f"{self.user.first_name} {self.workspace.name}"
