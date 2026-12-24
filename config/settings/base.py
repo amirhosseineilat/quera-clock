@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "apps.workspaces",
     "apps.clients",
     "apps.projects",
+    "apps.tags",
 ]
 
 AUTH_USER_MODEL = "users.User"
