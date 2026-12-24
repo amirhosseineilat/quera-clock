@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     "crispy_bootstrap5",
     "apps.users",
     "apps.workspaces",
+    "apps.clients",
 ]
 
 AUTH_USER_MODEL = "users.User"
