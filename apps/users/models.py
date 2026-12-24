@@ -12,7 +12,7 @@ class UserManager(BaseUserManager):
         if not mobile:
             raise ValueError("mobile field can't be empty")
         
-        user = self.model.create(mobile=mobile, **extra_fields)
+        user = self.model(mobile=mobile, **extra_fields)
         user.set_password(password)
         user.save()
 
@@ -41,22 +41,23 @@ class UserManager(BaseUserManager):
         return self._create_user(mobile, password, **extra_fields)
 
 
-class User(AbstractBaseUser, PermissionsMixin):
-    mobile = models.CharField(max_length=20)
+class  User(AbstractBaseUser, PermissionsMixin):
+    mobile = models.CharField(max_length=20,unique=True)
     email = models.EmailField(null=True, blank=True)
-    first_name = models.CharField(max_length=150)
-    last_name = models.CharField(max_length=150)
-    description = models.TextField()
-    birth_date = models.DateField()
+    first_name = models.CharField(max_length=150,null=True, blank=True)
+    last_name = models.CharField(max_length=150,null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    birth_date = models.DateField(null=True, blank=True)
     profile_picture = models.ImageField(upload_to="profiles/", null=True, blank=True)
     is_staff = models.BooleanField(default=False)
+    is_active = models.BooleanField(default=True)
     date_joined = models.DateField(auto_now_add=True)
 
     class Meta:
         ordering = ["first_name", "last_name", "mobile"]
 
     USERNAME_FIELD = 'mobile'
-    REQUIRED_FIELDS = ''
+    REQUIRED_FIELDS = []
 
     objects = UserManager()
 
