@@ -51,7 +51,7 @@ class  User(AbstractBaseUser, PermissionsMixin):
     profile_picture = models.ImageField(upload_to="profiles/", null=True, blank=True)
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
-    date_joined = models.DateField(auto_now_add=True)
+    date_joined = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["first_name", "last_name", "mobile"]
