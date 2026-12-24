@@ -5,7 +5,7 @@ from .models import Workspace, WorkspaceMembership
 # Register your models here.
 
 
-class MembershpiTabular(admin.TabularInline):
+class WorkspaceMembershipInline(admin.TabularInline):
     extra = 1
     model = WorkspaceMembership
 
@@ -16,7 +16,7 @@ class WorkSpaceAdmin(SoftDeleteAdmin):
     search_fields = ["name", "owner__mobile"]
     list_filter = ["created_at"]
     ordering = ["name"]
-    inlines = [MembershpiTabular]
+    inlines = [WorkspaceMembershipInline]
 
 
 @admin.register(WorkspaceMembership)

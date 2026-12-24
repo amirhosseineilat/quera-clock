@@ -11,7 +11,7 @@ class Workspace(TimestampedModel):
     description = models.TextField(null=True, blank=True)
     thumbnail = models.ImageField(upload_to="workspaces/", null=True, blank=True)
     owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="workspaces"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="owned_workspaces"
     )
 
     class Meta:
@@ -55,4 +55,4 @@ class WorkspaceMembership(TimestampedModel):
         ]
 
     def __str__(self):
-        return f"{self.user.first_name} {self.workspace.name}"
+        return f"{self.user} - {self.workspace.name}"
