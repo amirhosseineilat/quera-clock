@@ -3,6 +3,7 @@ from core.models import TimestampedModel
 from apps.workspaces.models import Workspace
 from apps.clients.models import Client
 from django.core.exceptions import ValidationError
+from django.db.models import Q
 
 # Create your models here.
 
