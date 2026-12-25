@@ -15,7 +15,7 @@ from core.models.base import SoftDeleteQuerySet
 
 class TimeEntryQuerySet(SoftDeleteQuerySet):
     def running(self):
-        return TimeEntry.objects.filter(end_time__is_null=True)
+        return TimeEntry.objects.filter(end_time__isnull=True)
 
 
 class TimeEntry(TimestampedModel):
