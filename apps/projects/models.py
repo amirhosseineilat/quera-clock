@@ -10,8 +10,14 @@ from django.db.models import Q
 
 class ProjectQuerySet(SoftDeleteQuerySet):
     def visible_to(self):
-        pass
+        return self.filter(workspace__memberships__is_active=True, is_deleted=False)
 
+    def not_archived(self):
+        return self.filter(is_archived=False)
+
+class ProjectManager(SoftDeleteManager.from_queryset(ProjectQuerySet)):
+    pass
+        
 
 class Project(TimestampedModel):
     workspace = models.ForeignKey(
@@ -30,6 +36,7 @@ class Project(TimestampedModel):
     thumbnail = models.ImageField(upload_to="projects/", null=True, blank=True)
     is_archived = models.BooleanField(default=False)
 
+    objects = ProjectManager()
     class Meta:
         ordering = ["name"]
         constraints = [
