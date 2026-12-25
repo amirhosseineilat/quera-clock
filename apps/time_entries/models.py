@@ -8,15 +8,20 @@ from django.utils import timezone
 from django.db.models import Q
 from django.core.exceptions import ValidationError
 from datetime import timedelta
-from core.models.base import SoftDeleteQuerySet
+from core.models.base import SoftDeleteQuerySet, SoftDeleteManager
 
 # Create your models here.
 
 
 class TimeEntryQuerySet(SoftDeleteQuerySet):
     def running(self):
-        return TimeEntry.objects.filter(end_time__isnull=True)
+        return self.filter(end_time__isnull=True)
 
+    def visible_to(self,user):
+        return self.filter(user=user)
+
+class TimeEntryManager(SoftDeleteManager.from_queryset(TimeEntryQuerySet)):
+    pass
 
 class TimeEntry(TimestampedModel):
     workspace = models.ForeignKey(
@@ -39,7 +44,7 @@ class TimeEntry(TimestampedModel):
     duration = models.DurationField(null=True, blank=True)
     is_billable = models.BooleanField(default=False)
 
-    objects = TimeEntryQuerySet.as_manager()
+    objects = TimeEntryManager()
 
     class Meta:
         verbose_name_plural = "time entries"
