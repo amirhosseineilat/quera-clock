@@ -1,9 +1,17 @@
 from django.db import models
 from apps.workspaces.models import Workspace
-from core.models import TimestampedModel
+from core.models.base import TimestampedModel, SoftDeleteQuerySet, SoftDeleteManager
 from django.db.models import Q
 
 # Create your models here.
+
+
+class ClientQuerySet(SoftDeleteQuerySet):
+    def visible_to(self):
+        return self.filter(workspace__memberships__is_active=True, is_deleted=False)
+
+class ClientManager(SoftDeleteManager.from_queryset(ClientQuerySet)):
+    pass
 
 
 class Client(TimestampedModel):
@@ -15,13 +23,14 @@ class Client(TimestampedModel):
     notes = models.TextField(null=True, blank=True)
     thumbnail = models.ImageField(upload_to="clients/", null=True, blank=True)
 
+    objects = ClientManager()
     class Meta:
-        ordering = ['name']
+        ordering = ["name"]
         constraints = [
             models.UniqueConstraint(
-                fields=['name','workspace'],
+                fields=["name", "workspace"],
                 condition=Q(is_deleted=False),
-                name='unique_client_name_per_workspace'
+                name="unique_client_name_per_workspace",
             )
         ]
 
