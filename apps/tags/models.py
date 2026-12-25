@@ -1,9 +1,26 @@
 from django.db import models
-from core.models import TimestampedModel
+from core.models.base import TimestampedModel, SoftDeleteQuerySet, SoftDeleteManager
 from apps.workspaces.models import Workspace
 from django.db.models import Q
 
 # Create your models here.
+
+
+class TagQuerySet(SoftDeleteQuerySet):
+    def visible_to(self, user):
+        return self.filter(
+            workspace__memberships__is_active=True,
+            workspace__memberships__user=user,
+            is_deleted=False,
+        )
+
+    def not_archived(self):
+        return self.filter(is_archived=False)
+
+
+class TagstManager(SoftDeleteManager.from_queryset(TagQuerySet)):
+    pass
+
 
 class Tag(TimestampedModel):
     workspace = models.ForeignKey(
@@ -22,5 +39,7 @@ class Tag(TimestampedModel):
             )
         ]
 
+    objects = TagstManager()
+
     def __str__(self):
-        return self.name        
+        return self.name
