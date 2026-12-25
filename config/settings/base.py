@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     "apps.clients",
     "apps.projects",
     "apps.tags",
+    "apps.time_entries",
 ]
 
 AUTH_USER_MODEL = "users.User"
