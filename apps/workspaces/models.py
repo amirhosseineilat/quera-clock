@@ -2,8 +2,22 @@ from django.db import models
 from core.models import TimestampedModel
 from django.conf import settings
 from django.db.models import Q
+from core.models.base import SoftDeleteQuerySet, SoftDeleteManager
 
 # Create your models here.
+
+
+class WorkspaceQuerySet(SoftDeleteQuerySet):
+    def visible_to(self, user):
+        if user.is_authenticated:
+            return self.filter(
+                memberships__user=user, memberships__is_active=True, is_deleted=False
+            )
+        return self.none()
+
+
+class WorkspaceManager(SoftDeleteManager.from_queryset(WorkspaceQuerySet)):
+    pass
 
 
 class Workspace(TimestampedModel):
@@ -11,8 +25,12 @@ class Workspace(TimestampedModel):
     description = models.TextField(null=True, blank=True)
     thumbnail = models.ImageField(upload_to="workspaces/", null=True, blank=True)
     owner = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="owned_workspaces"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="owned_workspaces",
     )
+
+    objects = WorkspaceManager()
 
     class Meta:
         ordering = ("name", "created_at")
@@ -27,6 +45,19 @@ class Workspace(TimestampedModel):
     def __str__(self):
         return self.name
 
+
+
+class WorkspaceMembershipQuerySet(SoftDeleteQuerySet):
+    def enabled(self):
+        return self.filter(is_active=True, is_deleted=False)
+
+    def for_user(self, user):
+        return self.filter(
+            memberships__user=user, memberships__is_active=True, is_deleted=False
+        )
+
+class WorkspaceMembership(SoftDeleteManager.from_queryset(WorkspaceMembershipQuerySet)):
+    pass
 
 class WorkspaceMembership(TimestampedModel):
     class Role(models.TextChoices):
@@ -44,6 +75,7 @@ class WorkspaceMembership(TimestampedModel):
     is_active = models.BooleanField(default=True)
     joined_at = models.DateTimeField(auto_now_add=True)
 
+    objects = WorkspaceMembership()
     class Meta:
         ordering = ("workspace__name", "user__mobile")
         constraints = [
