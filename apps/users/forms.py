@@ -8,7 +8,7 @@ User = get_user_model()
 class RegisterForm(UserCreationForm):
     class Meta:
         model = User
-        fields = ["mobile", "first_name", "lastname", "email"]
+        fields = ["mobile", "first_name", "last_name", "email"]
 
 
 class ProfileForm(forms.ModelForm):
@@ -16,7 +16,7 @@ class ProfileForm(forms.ModelForm):
         model = User
         fields = [
             "first_name",
-            "lastname",
+            "last_name",
             "email",
             "birth_date",
             "description",
