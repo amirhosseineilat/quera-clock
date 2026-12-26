@@ -11,7 +11,9 @@ class WorkspaceQuerySet(SoftDeleteQuerySet):
     def visible_to(self, user):
         if user.is_authenticated:
             return self.filter(
-                memberships__user=user, memberships__is_active=True, is_deleted=False
+                memberships__user=user,
+                memberships__is_active=True,
+                memberships__is_deleted=False,
             )
         return self.none()
 
@@ -46,18 +48,19 @@ class Workspace(TimestampedModel):
         return self.name
 
 
-
 class WorkspaceMembershipQuerySet(SoftDeleteQuerySet):
     def enabled(self):
         return self.filter(is_active=True, is_deleted=False)
 
     def for_user(self, user):
-        return self.filter(
-            user=user,is_active=True, is_deleted=False
-        )
+        return self.filter(user=user, is_active=True, is_deleted=False)
 
-class WorkspaceMembershipManager(SoftDeleteManager.from_queryset(WorkspaceMembershipQuerySet)):
+
+class WorkspaceMembershipManager(
+    SoftDeleteManager.from_queryset(WorkspaceMembershipQuerySet)
+):
     pass
+
 
 class WorkspaceMembership(TimestampedModel):
     class Role(models.TextChoices):
@@ -76,6 +79,7 @@ class WorkspaceMembership(TimestampedModel):
     joined_at = models.DateTimeField(auto_now_add=True)
 
     objects = WorkspaceMembershipManager()
+
     class Meta:
         ordering = ("workspace__name", "user__mobile")
         constraints = [
