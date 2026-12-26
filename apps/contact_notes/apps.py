@@ -2,4 +2,8 @@ from django.apps import AppConfig
 
 
 class ContactNotesConfig(AppConfig):
-    name = 'contact_notes'
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.contact_notes"
+    label = "contact_notes"
+    verbose_name = "Contact notes"
+

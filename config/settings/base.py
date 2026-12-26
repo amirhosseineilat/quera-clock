@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "apps.projects",
     "apps.tags",
     "apps.time_entries",
+    "apps.contact_notes",
 ]
 
 AUTH_USER_MODEL = "users.User"
