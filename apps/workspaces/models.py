@@ -53,10 +53,10 @@ class WorkspaceMembershipQuerySet(SoftDeleteQuerySet):
 
     def for_user(self, user):
         return self.filter(
-            memberships__user=user, memberships__is_active=True, is_deleted=False
+            user=user,is_active=True, is_deleted=False
         )
 
-class WorkspaceMembership(SoftDeleteManager.from_queryset(WorkspaceMembershipQuerySet)):
+class WorkspaceMembershipManager(SoftDeleteManager.from_queryset(WorkspaceMembershipQuerySet)):
     pass
 
 class WorkspaceMembership(TimestampedModel):
@@ -75,7 +75,7 @@ class WorkspaceMembership(TimestampedModel):
     is_active = models.BooleanField(default=True)
     joined_at = models.DateTimeField(auto_now_add=True)
 
-    objects = WorkspaceMembership()
+    objects = WorkspaceMembershipManager()
     class Meta:
         ordering = ("workspace__name", "user__mobile")
         constraints = [

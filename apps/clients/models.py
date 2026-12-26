@@ -7,8 +7,13 @@ from django.db.models import Q
 
 
 class ClientQuerySet(SoftDeleteQuerySet):
-    def visible_to(self):
-        return self.filter(workspace__memberships__is_active=True, is_deleted=False)
+    def visible_to(self, user):
+        return self.filter(
+            workspace__memberships__user=user,
+            workspace__memberships__is_active=True,
+            workspace__memberships__is_deleted=False,
+        )
+
 
 class ClientManager(SoftDeleteManager.from_queryset(ClientQuerySet)):
     pass
@@ -24,6 +29,7 @@ class Client(TimestampedModel):
     thumbnail = models.ImageField(upload_to="clients/", null=True, blank=True)
 
     objects = ClientManager()
+
     class Meta:
         ordering = ["name"]
         constraints = [
