@@ -9,7 +9,7 @@ class ContactNoteForm(forms.ModelForm):
         fields = ["name", "email", "message"]
         widget = {"message": forms.TextInput(attrs={"rows": 5})}
 
-    def _check_more_that_ten_char(message):
+    def _check_more_that_ten_char(self,message):
         return len(message) > 10
 
     def clean_message(self):
