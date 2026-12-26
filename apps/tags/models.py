@@ -11,11 +11,11 @@ class TagQuerySet(SoftDeleteQuerySet):
         return self.filter(
             workspace__memberships__is_active=True,
             workspace__memberships__user=user,
-            is_deleted=False,
+            workspace__memberships__is_deleted=False,
         )
 
     def not_archived(self):
-        return self.filter(is_archived=False)
+        return self.filter(workspace__projects__is_archived=False)
 
 
 class TagstManager(SoftDeleteManager.from_queryset(TagQuerySet)):
