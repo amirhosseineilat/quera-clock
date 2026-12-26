@@ -1,4 +1,5 @@
 from pathlib import Path
+from django.urls import reverse_lazy
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -27,7 +28,7 @@ INSTALLED_APPS = [
 
 AUTH_USER_MODEL = "users.User"
 
-LOGIN_URL = "users:login"
+LOGIN_URL = reverse_lazy("users:login") 
 
 LOGIN_REDIRECT_URL = "users:profile"
 
