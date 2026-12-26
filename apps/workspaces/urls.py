@@ -5,5 +5,5 @@ app_name= "workspaces"
 
 urlpatterns = [
     path('',LandingView.as_view(),name="landing"),
-    path('status/',LandingView.as_view(),name="status"),
+    path('status/',StatusView.as_view(),name="status"),
 ]
