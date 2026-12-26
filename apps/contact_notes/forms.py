@@ -7,7 +7,7 @@ class ContactNoteForm(forms.ModelForm):
     class Meta:
         model = ContactNote
         fields = ["name", "email", "message"]
-        widget = {"message": forms.TextInput(attrs={"rows": 5})}
+        widgets = {"message": forms.Textarea(attrs={"rows": 5})}
 
     def _check_more_that_ten_char(self,message):
         return len(message) > 10
