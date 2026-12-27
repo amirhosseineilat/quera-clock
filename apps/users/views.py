@@ -4,12 +4,10 @@ from .forms import RegisterForm, ProfileForm
 from django.contrib.auth import login
 from django.urls import reverse_lazy
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.auth import get_user_model
 
 
 # Create your views here.
 
-User = get_user_model()
 class RegisterView(CreateView):
     form_class = RegisterForm
     template_name = 'registration/register.html'
