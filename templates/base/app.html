@@ -26,6 +26,9 @@
                 {% csrf_token %}
               <button type="submit" class="nav-link-button">Logout</button>
             </form>
+          {% else %}
+            <a href="{% url 'users:login' %}">Login</a>
+            <a class="button" href="{% url 'users:register' %}">Register</a>
           {% endif %}
         </nav>
       </div>
