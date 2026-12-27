@@ -57,7 +57,7 @@ class DashboardPreviewView(LoginRequiredMixin, TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["worrkspace"] = Workspace.objects.visible_to(
+        context["workspaces"] = Workspace.objects.visible_to(
             self.request.user
         ).annotate(member_count=Count("memberships"))
         context["running_timer_count"] = (
