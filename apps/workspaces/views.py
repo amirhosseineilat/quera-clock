@@ -9,6 +9,8 @@ from apps.contact_notes.forms import ContactNoteForm
 from django.views.generic import FormView
 from django.contrib import messages
 from django.urls import reverse_lazy
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Count
 
 # Create your views here.
 
@@ -48,3 +50,22 @@ class AboutView(FormView):
             self.request, messages.SUCCESS, "your message has been sent successfully."
         )
         return super().form_valid(form)
+
+
+class DashboardPreviewView(LoginRequiredMixin, TemplateView):
+    template_name = "pages/dashboard.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["worrkspace"] = Workspace.objects.visible_to(
+            self.request.user
+        ).annotate(member_count=Count("memberships"))
+        context["running_timer_count"] = (
+            TimeEntry.objects.visible_to(self.request.user).running().count()
+        )
+        context["recent_entries"] = (
+            TimeEntry.objects.visible_to(self.request.user)
+            .select_related("workspace", "project")
+            .order_by("-created_at")[:5]
+        )
+        return context
